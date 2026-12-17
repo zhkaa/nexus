@@ -1,0 +1,22 @@
+.sponsors {
+  padding-top: 100px;
+}
+
+.sponsors__list {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 30px;
+}
+
+@media (max-width: 1024px) {
+  .sponsors {
+    padding-top: 60px;
+  }
+
+  .sponsors__list {
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    justify-content: center;
+    padding-inline: 0;
+  }
+}

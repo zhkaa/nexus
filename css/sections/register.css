@@ -1,0 +1,98 @@
+.register {
+  padding-top: 200px;
+}
+
+.register .section-head {
+  margin-bottom: 60px;
+}
+
+.countdown {
+  position: relative;
+  height: 442px;
+  padding: 95px 96px 0;
+  background: var(--color-dark) url("../../assets/decor/countdown-bg.svg") right bottom / 1240px 442px no-repeat;
+  border-radius: var(--radius);
+}
+
+.countdown__label {
+  position: absolute;
+  top: 95px;
+  left: 103px;
+}
+
+.countdown__timer {
+  display: flex;
+  font-size: 200px;
+  line-height: 240px;
+}
+
+.countdown__unit {
+  position: relative;
+}
+
+/* Optical shifts from the design: old-style digits are not centred in their boxes. */
+.countdown__unit:first-child .countdown__name {
+  margin-left: 12px;
+}
+
+.countdown__unit:last-child .countdown__name {
+  margin-left: 6px;
+}
+
+.countdown__name {
+  position: absolute;
+  top: 237px;
+  left: 50%;
+  font-size: 1rem;
+  line-height: 30px;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1200px) {
+  .countdown {
+    height: auto;
+    padding: 60px 50px 90px;
+  }
+
+  .countdown__label {
+    position: static;
+  }
+
+  .countdown__timer {
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    line-height: 1.2;
+  }
+
+  .countdown__name {
+    top: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .register {
+    padding-top: 110px;
+  }
+}
+
+@media (max-width: 768px) {
+  .register {
+    padding-top: 80px;
+  }
+
+  .register .section-head {
+    margin-bottom: 36px;
+  }
+
+  .countdown {
+    padding: 36px 24px 365px;
+  }
+
+  .countdown__timer {
+    font-size: clamp(3.5rem, 17vw, 7.5rem);
+  }
+
+  .countdown__name {
+    font-size: 0.875rem;
+  }
+}

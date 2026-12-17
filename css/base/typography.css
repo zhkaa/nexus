@@ -1,0 +1,50 @@
+body {
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--color-white);
+  background: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.title-display,
+.title-h2,
+.title-h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.title-display {
+  font-size: var(--fs-display);
+}
+
+.title-h2 {
+  font-size: var(--fs-h2);
+  text-transform: capitalize;
+}
+
+.title-h3 {
+  font-size: var(--fs-h3);
+}
+
+.title-h4 {
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: 30px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 1.0625rem;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title-h2 {
+    font-size: 1.5rem;
+  }
+}

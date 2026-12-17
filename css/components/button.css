@@ -1,0 +1,104 @@
+.button {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  height: 74px;
+  padding-inline: 50px;
+  font-size: 1.5625rem;
+  font-weight: 500;
+  line-height: 30px;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  transition: filter 0.25s, background-color 0.25s, color 0.25s;
+}
+
+.button__icon {
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.button:hover {
+  filter: brightness(1.15);
+}
+
+.button:hover .button__icon {
+  transform: translate(3px, -3px);
+}
+
+.button:active .button__icon {
+  transform: none;
+}
+
+.button--primary {
+  background-image: linear-gradient(67.55deg, var(--color-blue) 1.59%, var(--color-blue-0) 121.45%);
+}
+
+.button--wide {
+  width: 100%;
+  background-image: linear-gradient(53.5deg, var(--color-blue) 1.59%, var(--color-blue-0) 121.45%);
+}
+
+.button--outline {
+  padding-inline: 49px;
+  border: 1px solid var(--color-white);
+}
+
+.button--outline:hover {
+  background-color: rgb(255 255 255 / 0.12);
+}
+
+.button--ticket {
+  gap: 10px;
+  width: 100%;
+  height: 78px;
+  padding-inline: 20px;
+  background-image: linear-gradient(71.97deg, var(--color-blue) 15.74%, var(--color-blue-0) 204.53%);
+}
+
+.button--light {
+  color: var(--color-dark);
+  background: var(--color-grey);
+}
+
+.button--small {
+  width: 232px;
+  max-width: 100%;
+  height: 64px;
+  padding-inline: 20px;
+  font-size: 1.25rem;
+  line-height: 24px;
+}
+
+.button--send {
+  color: var(--color-white);
+  background-image: linear-gradient(71.8deg, var(--color-blue) 15.74%, var(--color-blue-0) 204.53%);
+}
+
+.button--white {
+  color: var(--color-dark);
+  background: var(--color-white);
+}
+
+@media (max-width: 768px) {
+  .button:not(.button--small) {
+    height: 64px;
+    font-size: 1.25rem;
+  }
+
+  .button--primary,
+  .button--outline {
+    padding-inline: 36px;
+  }
+
+  .button--wide {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .button:not(.button--small) {
+    gap: 12px;
+    font-size: 1.0625rem;
+  }
+}

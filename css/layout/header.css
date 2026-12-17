@@ -1,0 +1,153 @@
+.header {
+  padding-block: 40px 60px;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 3.125rem;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 28.25px;
+  padding-right: 1px;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  font-size: 1.5625rem;
+  font-weight: 500;
+  line-height: 30px;
+}
+
+.nav__link:not(.nav__link--active)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav__link--active {
+  display: grid;
+  place-items: center;
+  width: 131px;
+  height: 60px;
+  margin-right: -6px;
+  font-weight: 400;
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-pill);
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .nav__list {
+    gap: 20px;
+  }
+
+  .nav__link {
+    font-size: 1.25rem;
+  }
+
+  .nav__link--active {
+    width: 110px;
+    height: 52px;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header {
+    padding-block: 24px;
+  }
+
+  .logo {
+    position: relative;
+    z-index: 11;
+    font-size: 2.25rem;
+    line-height: 48px;
+  }
+
+  .burger {
+    position: relative;
+    z-index: 11;
+    display: grid;
+    place-content: center;
+    gap: 8px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-white);
+    border-radius: 50%;
+  }
+
+  .burger__line {
+    width: 20px;
+    height: 2px;
+    background: var(--color-white);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .burger[aria-expanded="true"] .burger__line:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .burger[aria-expanded="true"] .burger__line:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 96px var(--gutter) 40px;
+    overflow-y: auto;
+    visibility: hidden;
+    background: var(--color-black);
+    opacity: 0;
+    transition: opacity 0.25s, visibility 0.25s;
+  }
+
+  .nav--open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .nav__link {
+    font-size: 1.75rem;
+  }
+
+  .nav__link--active {
+    width: 150px;
+    height: 64px;
+  }
+
+  .menu-open {
+    overflow: hidden;
+  }
+}

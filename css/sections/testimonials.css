@@ -1,0 +1,222 @@
+.testimonials {
+  overflow-x: clip; /* the last slide runs off the right edge */
+  padding-top: 159px;
+}
+
+.testimonials__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 87px;
+}
+
+.testimonials__controls {
+  display: flex;
+  flex: none;
+  gap: 20px;
+}
+
+.slider-button {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  transition: opacity 0.25s, transform 0.35s var(--ease);
+}
+
+.slider-button:not(:disabled):hover {
+  transform: scale(1.08);
+}
+
+.slider-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.slider-button--prev {
+  border: 1px solid var(--color-white);
+}
+
+.slider-button--prev img {
+  transform: rotate(-45deg) scaleX(-1);
+}
+
+.slider-button--next {
+  background: var(--color-grey);
+}
+
+.slider-button--next img {
+  transform: rotate(45deg);
+}
+
+/*
+ * data-offset is the slide position relative to the active one (set in slider.js).
+ * The previous slide stays on the left, fades out and is overlapped by the active one.
+ */
+.slider {
+  --slide-width: min(500px, 100%);
+  --slide-shift: 0px;
+
+  position: relative;
+  height: 443px;
+}
+
+.slider--shifted {
+  --slide-shift: 370px;
+}
+
+.testimonial {
+  --bg: var(--color-surface);
+
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--slide-width);
+  padding: 70px 40px 70px 60px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  transition: transform 0.7s var(--ease), opacity 0.4s, visibility 0.4s;
+}
+
+.testimonial--blue {
+  --bg: var(--color-blue);
+}
+
+.testimonial--light {
+  --bg: var(--color-grey);
+
+  color: var(--color-dark);
+}
+
+.testimonial::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--bg) 54%, transparent) 37.4%,
+    var(--bg)
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.testimonial[data-offset="-2"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.testimonial[data-offset="-1"]::after {
+  opacity: 1;
+}
+
+.testimonial[data-offset="0"] {
+  z-index: 1;
+  transform: translateX(var(--slide-shift));
+}
+
+.testimonial[data-offset="1"] {
+  transform: translateX(calc(var(--slide-shift) + 100% + var(--gap)));
+}
+
+.testimonial[data-offset="2"] {
+  transform: translateX(calc(var(--slide-shift) + 200% + var(--gap) * 2));
+}
+
+.testimonial__title {
+  max-width: 320px;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 30px;
+  text-transform: uppercase;
+}
+
+.testimonial__text {
+  margin-top: 50px;
+}
+
+.testimonial__author {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: auto;
+  font-size: 1.125rem;
+  font-style: normal;
+  line-height: 28px;
+}
+
+.testimonial__author img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.testimonial__author span {
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .testimonials {
+    padding-top: 110px;
+  }
+
+  .testimonials__head {
+    margin-bottom: 50px;
+  }
+
+  .slider--shifted {
+    --slide-shift: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials {
+    padding-top: 80px;
+  }
+
+  .testimonials__head {
+    margin-bottom: 32px;
+  }
+
+  .testimonials__controls {
+    gap: 10px;
+  }
+
+  .slider-button {
+    width: 52px;
+    height: 52px;
+  }
+
+  .slider {
+    height: 380px;
+  }
+
+  .slider--shifted {
+    --slide-shift: 0px;
+  }
+
+  .testimonial {
+    padding: 40px 24px;
+  }
+
+  .testimonial[data-offset="-1"] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+
+  .testimonial__title {
+    font-size: 1.5rem;
+  }
+
+  .testimonial__text {
+    margin-top: 28px;
+  }
+}

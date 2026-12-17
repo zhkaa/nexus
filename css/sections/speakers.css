@@ -1,0 +1,118 @@
+.speakers__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.speaker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.speaker__info,
+.speaker__photo {
+  height: 452px;
+  border-radius: var(--radius);
+}
+
+.speaker__info {
+  display: flex;
+  flex-direction: column;
+  padding: 50px 40px 40px;
+  color: var(--color-dark);
+  background: var(--color-grey);
+}
+
+.speaker--reverse .speaker__info {
+  order: 1;
+}
+
+.speaker__name {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 36px;
+}
+
+/* Two lines reserved so every role starts on the same baseline. */
+.speaker__role {
+  min-height: 60px;
+  margin-top: auto;
+}
+
+.speaker__photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.speaker__photo img {
+  position: absolute;
+  top: 0;
+  left: var(--photo-x, 0);
+  width: 111.5%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: luminosity;
+}
+
+.speakers__button {
+  margin-top: 60px;
+}
+
+@media (max-width: 1200px) {
+  .speaker__info {
+    padding: 36px 24px 28px;
+  }
+
+  .speaker__name {
+    font-size: 1.5rem;
+    line-height: 30px;
+  }
+
+  .speaker__info,
+  .speaker__photo {
+    height: 380px;
+  }
+}
+
+@media (max-width: 900px) {
+  .speakers__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .speakers__grid,
+  .speaker {
+    gap: 12px;
+  }
+
+  .speakers__button {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .speaker__info,
+  .speaker__photo {
+    height: 270px;
+  }
+
+  .speaker__info {
+    padding: 24px 18px 18px;
+  }
+
+  .speaker__name {
+    font-size: 1.25rem;
+    line-height: 26px;
+  }
+
+  .speaker__role {
+    min-height: 52px;
+    font-size: 1rem;
+  }
+}
